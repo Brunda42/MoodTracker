@@ -1,0 +1,61 @@
+/* 1. Reset everything to ensure no default margins are causing the offset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Force the body to take full screen height and center content */
+body, html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 3. The main wrapper now becomes a flexible container within the centered body */
+.main-wrapper {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.8s ease;
+  padding: 20px;
+}
+
+.mood-card {
+  background: white;
+  padding: 40px;
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+}
+
+.title { font-size: 1.5rem; color: #1e293b; margin-bottom: 20px; }
+.emoji-container { font-size: 5rem; margin: 20px 0; }
+.mood-message { font-weight: 600; color: #475569; margin-bottom: 25px; }
+
+.button-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 10px; 
+}
+
+.mood-btn {
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.mood-btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+.mood-btn.active { background: #334155; color: white; border-color: #334155; }
